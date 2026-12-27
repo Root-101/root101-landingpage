@@ -7,9 +7,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 /// "02 · Projects": a tab per project on the left, the open one's screen in a
 /// window on the right. It rotates every 7 s until the visitor picks one
 class ProjectsSection extends StatelessWidget {
-  /// The window: its bar (49) and the screen (540), inside a 1 px border
-  static const double previewHeight = 540;
-  static const double _height = previewHeight + 49 + 2;
+  /// The open tab, and a closed one with the gap under it: the section grows
+  /// with each project, so the open one always has room for its links
+  static const double _openTab = 400;
+  static const double _closedTab = 69 + 10;
+
+  /// The window: a 600 px screen, its bar and its border
+  static const double _window = 651;
 
   const ProjectsSection({super.key});
 
@@ -24,6 +28,11 @@ class ProjectsSection extends StatelessWidget {
         final total = state.projects.length;
         String two(int n) => n.toString().padLeft(2, '0');
         if (context.isCompact) return _CompactProjects(state: state);
+        final list = _openTab + (total - 1) * _closedTab;
+        final openTop = state.active * _closedTab;
+        // room to follow the last tabs down, only once the visitor picked one:
+        // while it rotates, the page below would jump
+        final height = state.auto ? list : math.max(list, openTop + _window);
         return PageColumn(
           padding: const EdgeInsets.fromLTRB(0, 100, 0, 40),
           child: Column(
@@ -61,13 +70,14 @@ class ProjectsSection extends StatelessWidget {
                 ),
               ),
               SizedBox(
-                height: _height,
+                height: height,
                 child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   spacing: 24,
                   children: [
                     SizedBox(
                       width: 320,
+                      height: list,
                       child: Semantics(
                         label: intl.pick,
                         child: Column(
@@ -99,9 +109,23 @@ class ProjectsSection extends StatelessWidget {
                       ),
                     ),
                     Expanded(
-                      child: _ProjectWindow(
-                        project: state.current,
-                        index: state.active,
+                      child: Builder(
+                        builder: (context) => Flow(
+                          clipBehavior: Clip.none,
+                          delegate: _FollowScroll(
+                            scrollable: Scrollable.of(context),
+                            flow: context,
+                            pinnedAt: HomeHeader.heightOf(context) + 16,
+                            maxTop: math.min(openTop, height - _window),
+                            childHeight: _window,
+                          ),
+                          children: [
+                            _ProjectWindow(
+                              project: state.current,
+                              index: state.active,
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ],
@@ -113,6 +137,55 @@ class ProjectsSection extends StatelessWidget {
       },
     );
   }
+}
+
+/// CSS `position: sticky` for the window: it stays under the header while the
+/// page scrolls, down to the top of the open tab
+class _FollowScroll extends FlowDelegate {
+  final ScrollableState scrollable;
+  final BuildContext flow;
+
+  /// Where it stops in the screen, from the top
+  final double pinnedAt;
+  final double maxTop;
+  final double childHeight;
+
+  _FollowScroll({
+    required this.scrollable,
+    required this.flow,
+    required this.pinnedAt,
+    required this.maxTop,
+    required this.childHeight,
+  }) : super(repaint: scrollable.position);
+
+  @override
+  BoxConstraints getConstraintsForChild(int i, BoxConstraints constraints) =>
+      BoxConstraints.tightFor(width: constraints.maxWidth, height: childHeight);
+
+  @override
+  void paintChildren(FlowPaintingContext context) {
+    final box = flow.findRenderObject()! as RenderBox;
+    final top = box
+        .localToGlobal(
+          Offset.zero,
+          ancestor: scrollable.context.findRenderObject(),
+        )
+        .dy;
+    context.paintChild(
+      0,
+      transform: Matrix4.translationValues(
+        0,
+        (pinnedAt - top).clamp(0, maxTop),
+        0,
+      ),
+    );
+  }
+
+  @override
+  bool shouldRepaint(_FollowScroll old) =>
+      scrollable != old.scrollable ||
+      pinnedAt != old.pinnedAt ||
+      maxTop != old.maxTop;
 }
 
 /// A project in the list: its number, name and kind; open, also its
@@ -391,9 +464,7 @@ class _ProjectWindow extends StatelessWidget {
                 );
               },
             )
-          : SizedBox(
-              height: ProjectsSection.previewHeight,
-              width: double.infinity,
+          : Expanded(
               child: ClipRect(
                 child: Entrance(
                   key: ValueKey(index),

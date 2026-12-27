@@ -55,26 +55,30 @@ class MaplePreview extends StatelessWidget {
               const Center(child: _Phone(child: _AccountsScreen()))
             else
               // room on the right for the card that sticks out of the second phone
-              const Padding(
-                padding: EdgeInsets.only(right: 202),
-                child: Center(
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    spacing: 64,
-                    children: [
-                      _Phone(child: _AccountsScreen()),
-                      Stack(
-                        clipBehavior: Clip.none,
-                        children: [
-                          _Phone(child: _AccountScreen()),
-                          Positioned(
-                            right: -206,
-                            top: 22,
-                            child: _UpcomingCard(),
-                          ),
-                        ],
-                      ),
-                    ],
+              const Center(
+                // a narrow window: all of it smaller
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Padding(
+                    padding: EdgeInsets.fromLTRB(24, 0, 226, 0),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      spacing: 64,
+                      children: [
+                        _Phone(child: _AccountsScreen()),
+                        Stack(
+                          clipBehavior: Clip.none,
+                          children: [
+                            _Phone(child: _AccountScreen()),
+                            Positioned(
+                              right: -206,
+                              top: 22,
+                              child: _UpcomingCard(),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),

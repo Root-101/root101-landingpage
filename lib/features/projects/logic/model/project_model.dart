@@ -25,7 +25,8 @@ class ProjectModel {
   /// Title of the preview window (`winter · lib/main.dart`)
   final LocalizedText windowTitle;
 
-  /// A screen of the project inside the preview window (540 px tall)
+  /// A screen of the project inside the preview window. It fills
+  /// the window, whose height grows with the number of projects
   final WidgetBuilder preview;
 
   /// On a phone the preview is laid out in this box and scaled down to the

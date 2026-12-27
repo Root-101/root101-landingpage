@@ -98,6 +98,35 @@ abstract class ProjectsCatalog {
       ],
     ),
     ProjectModel(
+      slug: 'api-gateway',
+      name: 'api-gateway',
+      kind: 'gateway',
+      tagline: 'API gateway · routes + logs',
+      description: const LocalizedText(
+        en: 'API gateway with a web console: route requests to your services and review the HTTP logs of each one.',
+        es: 'API gateway con consola web: enrutas peticiones hacia tus servicios y revisas los logs HTTP de cada una.',
+      ),
+      tags: const [
+        LocalizedText.same('Gateway'),
+        LocalizedText(en: 'Routes', es: 'Rutas'),
+        LocalizedText(en: 'HTTP logs', es: 'Logs HTTP'),
+      ],
+      logo: app.assets.projects.apiGateway,
+      windowTitle: const LocalizedText(
+        en: 'api-gateway · map',
+        es: 'api-gateway · mapa',
+      ),
+      preview: (_) => const ApiGatewayPreview(),
+      // the whole map: 875x900 of the console
+      compactPreviewSize: const Size(875, 900) * ApiGatewayPreview.scale,
+      links: [
+        ProjectLink(
+          label: 'Root-101/api-gateway',
+          url: Uri.parse('https://github.com/Root-101/api-gateway'),
+        ),
+      ],
+    ),
+    ProjectModel(
       slug: 'maple',
       name: 'Maple',
       kind: 'app',
@@ -129,6 +158,37 @@ abstract class ProjectsCatalog {
           label: const LocalizedText.same('Web: maple.root101.dev →'),
           icon: app.assets.icons.actions.globe,
           url: Uri.parse('https://maple.root101.dev'),
+        ),
+      ],
+    ),
+    ProjectModel(
+      slug: 'bonsai',
+      name: 'Bonsai',
+      kind: 'desktop',
+      tagline: 'Git client for desktop',
+      description: const LocalizedText(
+        en: 'Desktop Git client inspired by GitKraken: repos in tabs, the commit tree and changes ready to commit. Open source, no account and no AI.',
+        es: 'Cliente de Git para escritorio inspirado en GitKraken: repos en pestañas, árbol de commits y cambios listos para el commit. Código abierto, sin cuenta y sin IA.',
+      ),
+      tags: const [
+        LocalizedText.same('Git'),
+        LocalizedText(en: 'Desktop', es: 'Escritorio'),
+        LocalizedText.same('Windows'),
+        LocalizedText.same('macOS'),
+      ],
+      logo: app.assets.projects.bonsai,
+      windowTitle: const LocalizedText.same('bonsai · test-bonsai'),
+      preview: (_) => const BonsaiPreview(),
+      // the whole window: 1400x1000 of the app
+      compactPreviewSize: const Size(1400, 1000) * BonsaiPreview.scale,
+      links: [
+        ProjectLink(
+          label: 'bonsai.root101.dev',
+          url: Uri.parse('https://bonsai.root101.dev'),
+        ),
+        ProjectLink(
+          label: 'Root-101/bonsai',
+          url: Uri.parse('https://github.com/Root-101/bonsai'),
         ),
       ],
     ),

@@ -17,7 +17,7 @@ class MarqueeBand extends StatelessWidget {
     );
     final words = [
       for (final project in ProjectsCatalog.all)
-        (project.name.toUpperCase(), false),
+        (project.name.toUpperCase().replaceAll('-', ' '), false),
       for (final topic in MarqueeCatalog.topics)
         (topic.label.of(context), topic.accent),
     ];
