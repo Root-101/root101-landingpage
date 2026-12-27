@@ -15,7 +15,7 @@ abstract class TeamCatalog {
         en: 'From the first commit to the last deploy. If it ships under Root101, I had a hand in it.',
         es: 'Del primer commit al último deploy. Si sale con el nombre de Root101, pasó por mis manos.',
       ),
-      tags: ['winter', 'feather io', 'dumpling', 'maple'],
+      tags: ['winter', 'feather io', 'dumpling', 'api-gateway', 'maple', 'bonsai'],
       github: 'JesusHdez960717',
       avatar: 'assets/team/jesus-hernandez.jpg',
     ),

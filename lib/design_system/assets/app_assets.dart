@@ -41,5 +41,9 @@ class ProjectLogos {
 
   SvgAsset get dumpling => const SvgAsset('$_projects/dumpling.svg');
 
+  SvgAsset get apiGateway => const SvgAsset('$_projects/api_gateway.svg');
+
   SvgAsset get maple => const SvgAsset('$_projects/maple.svg');
+
+  SvgAsset get bonsai => const SvgAsset('$_projects/bonsai.svg');
 }
