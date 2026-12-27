@@ -21,8 +21,8 @@ abstract class AboutCatalog {
         es: 'Infraestructura de datos',
       ),
       description: const LocalizedText(
-        en: 'Storing files and backing up databases without depending on anyone: Feather IO and Dumpling.',
-        es: 'Guardar archivos y respaldar bases de datos sin depender de nadie: Feather IO y Dumpling.',
+        en: 'Store files, back up databases and route traffic without depending on anyone: Feather IO, Dumpling and api-gateway.',
+        es: 'Guardar archivos, respaldar bases de datos y enrutar tráfico sin depender de nadie: Feather IO, Dumpling y api-gateway.',
       ),
     ),
     AboutItemModel(

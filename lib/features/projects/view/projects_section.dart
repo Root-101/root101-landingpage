@@ -7,9 +7,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 /// "02 · Projects": a tab per project on the left, the open one's screen in a
 /// window on the right. It rotates every 7 s until the visitor picks one
 class ProjectsSection extends StatelessWidget {
-  /// The window: its bar (49) and the screen (540), inside a 1 px border
-  static const double previewHeight = 540;
-  static const double _height = previewHeight + 49 + 2;
+  /// The open tab, and a closed one with the gap under it: the section grows
+  /// with each project, so the open one always has room for its links
+  static const double _openTab = 355;
+  static const double _closedTab = 69 + 10;
 
   const ProjectsSection({super.key});
 
@@ -61,7 +62,7 @@ class ProjectsSection extends StatelessWidget {
                 ),
               ),
               SizedBox(
-                height: _height,
+                height: _openTab + (total - 1) * _closedTab,
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   spacing: 24,
@@ -391,9 +392,7 @@ class _ProjectWindow extends StatelessWidget {
                 );
               },
             )
-          : SizedBox(
-              height: ProjectsSection.previewHeight,
-              width: double.infinity,
+          : Expanded(
               child: ClipRect(
                 child: Entrance(
                   key: ValueKey(index),

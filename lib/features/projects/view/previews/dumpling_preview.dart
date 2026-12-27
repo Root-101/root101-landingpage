@@ -6,10 +6,6 @@ import 'package:material_ui/material_ui.dart';
 /// Dumpling: its pipeline editor (sources → configs → destinations), drawn at
 /// 1350x900 like the app and shown at 60 %, in Dumpling's own palette
 class DumplingPreview extends StatelessWidget {
-  static const double _width = 1350;
-  static const double _height = 900;
-  static const double _scale = 0.6;
-
   static const Color background = Color(0xFF121019);
   static const Color surface = Color(0xFF17151F);
   static const Color control = Color(0xFF2C2939);
@@ -30,41 +26,24 @@ class DumplingPreview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ColoredBox(
+    return const ColoredBox(
       color: background,
-      child: ClipRect(
-        child: LayoutBuilder(
-          // a window wider than 1350 at 60 %: the editor stretches to fill it,
-          // like the app does
-          builder: (context, box) => OverflowBox(
-            alignment: Alignment.topLeft,
-            minWidth: 0,
-            minHeight: 0,
-            maxWidth: double.infinity,
-            maxHeight: double.infinity,
-            child: Transform.scale(
-              scale: _scale,
-              alignment: Alignment.topLeft,
-              child: SizedBox(
-                width: math.max(_width, box.maxWidth / _scale),
-                height: _height,
-                child: const DefaultTextStyle(
-                  style: TextStyle(
-                    fontFamily: 'DMSans',
-                    fontSize: 14,
-                    height: 20 / 14,
-                    color: white,
-                  ),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      _Rail(),
-                      Expanded(child: _Main()),
-                    ],
-                  ),
-                ),
-              ),
-            ),
+      child: ScaledPreview(
+        scale: 0.6,
+        minSize: Size(1350, 900),
+        child: DefaultTextStyle(
+          style: TextStyle(
+            fontFamily: 'DMSans',
+            fontSize: 14,
+            height: 20 / 14,
+            color: white,
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _Rail(),
+              Expanded(child: _Main()),
+            ],
           ),
         ),
       ),

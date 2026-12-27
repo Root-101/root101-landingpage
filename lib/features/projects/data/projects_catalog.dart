@@ -98,6 +98,35 @@ abstract class ProjectsCatalog {
       ],
     ),
     ProjectModel(
+      slug: 'api-gateway',
+      name: 'api-gateway',
+      kind: 'gateway',
+      tagline: 'API gateway · routes + logs',
+      description: const LocalizedText(
+        en: 'API gateway with a web console: route requests to your services and review the HTTP logs of each one.',
+        es: 'API gateway con consola web: enrutas peticiones hacia tus servicios y revisas los logs HTTP de cada una.',
+      ),
+      tags: const [
+        LocalizedText.same('Gateway'),
+        LocalizedText(en: 'Routes', es: 'Rutas'),
+        LocalizedText(en: 'HTTP logs', es: 'Logs HTTP'),
+      ],
+      logo: app.assets.projects.apiGateway,
+      windowTitle: const LocalizedText(
+        en: 'api-gateway · map',
+        es: 'api-gateway · mapa',
+      ),
+      preview: (_) => const ApiGatewayPreview(),
+      // the whole map: 875x900 of the console
+      compactPreviewSize: const Size(875, 900) * ApiGatewayPreview.scale,
+      links: [
+        ProjectLink(
+          label: 'Root-101/api-gateway',
+          url: Uri.parse('https://github.com/Root-101/api-gateway'),
+        ),
+      ],
+    ),
+    ProjectModel(
       slug: 'maple',
       name: 'Maple',
       kind: 'app',

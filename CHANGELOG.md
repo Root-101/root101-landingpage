@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- New project: api-gateway, with a live preview of its gateway map
+- Projects section on desktop: its height grows with the number of projects, and the previews fill it
 - Flutter 3.50.1 (fvm)
 
 ## 2.1.1 - 2026-10-30
