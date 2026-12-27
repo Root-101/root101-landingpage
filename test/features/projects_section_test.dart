@@ -59,6 +59,22 @@ void main() {
             reason: ProjectsCatalog.all[i].slug,
           );
         }
+        // the last tab on top of the screen: the whole window is next to it
+        if (width >= 1024) {
+          final name = find.text(ProjectsCatalog.all.last.name);
+          final tab = find
+              .ancestor(of: name, matching: find.byType(AnimatedContainer))
+              .first;
+          final list = tester.state<ScrollableState>(find.byType(Scrollable));
+          double top(Finder f) => tester.getTopLeft(f).dy;
+          tester.view.physicalSize = Size(width, 740);
+          await tester.pump();
+          expect(top(find.byType(WindowFrame)), top(tab) - 395);
+          list.position.jumpTo(top(tab) - HomeHeader.height - 16);
+          await tester.pump();
+          expect(top(find.byType(WindowFrame)), top(tab));
+          expect(tester.getSize(find.byType(WindowFrame)).height, 651);
+        }
         await tester.pumpWidget(const SizedBox());
         await cubit.close();
       });

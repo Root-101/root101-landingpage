@@ -3,7 +3,7 @@
 ## Unreleased
 
 - New projects: api-gateway, with a live preview of its gateway map, and Bonsai, with one of its main window
-- Projects section on desktop: its height grows with the number of projects; the preview window keeps its own, with a 600 px screen
+- Projects section on desktop: its height grows with the number of projects; the preview window keeps its own, with a 600 px screen, and follows the scroll down to the open tab
 - Maple preview: it shrinks to fit narrow desktop windows instead of overflowing
 - Flutter 3.50.1 (fvm)
 
