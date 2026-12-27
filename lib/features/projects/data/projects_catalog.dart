@@ -161,5 +161,36 @@ abstract class ProjectsCatalog {
         ),
       ],
     ),
+    ProjectModel(
+      slug: 'bonsai',
+      name: 'Bonsai',
+      kind: 'desktop',
+      tagline: 'Git client for desktop',
+      description: const LocalizedText(
+        en: 'Desktop Git client inspired by GitKraken: repos in tabs, the commit tree and changes ready to commit. Open source, no account and no AI.',
+        es: 'Cliente de Git para escritorio inspirado en GitKraken: repos en pestañas, árbol de commits y cambios listos para el commit. Código abierto, sin cuenta y sin IA.',
+      ),
+      tags: const [
+        LocalizedText.same('Git'),
+        LocalizedText(en: 'Desktop', es: 'Escritorio'),
+        LocalizedText.same('Windows'),
+        LocalizedText.same('macOS'),
+      ],
+      logo: app.assets.projects.bonsai,
+      windowTitle: const LocalizedText.same('bonsai · test-bonsai'),
+      preview: (_) => const BonsaiPreview(),
+      // the whole window: 1400x1000 of the app
+      compactPreviewSize: const Size(1400, 1000) * BonsaiPreview.scale,
+      links: [
+        ProjectLink(
+          label: 'bonsai.root101.dev',
+          url: Uri.parse('https://bonsai.root101.dev'),
+        ),
+        ProjectLink(
+          label: 'Root-101/bonsai',
+          url: Uri.parse('https://github.com/Root-101/bonsai'),
+        ),
+      ],
+    ),
   ];
 }

@@ -3,6 +3,7 @@ export 'logic/cubit/project_cubit.dart';
 export 'logic/model/project_model.dart';
 export 'projects_init.dart';
 export 'view/previews/api_gateway_preview.dart';
+export 'view/previews/bonsai_preview.dart';
 export 'view/previews/dumpling_preview.dart';
 export 'view/previews/feather_io_preview.dart';
 export 'view/previews/maple_preview.dart';

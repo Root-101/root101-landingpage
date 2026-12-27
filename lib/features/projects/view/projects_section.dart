@@ -9,7 +9,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 class ProjectsSection extends StatelessWidget {
   /// The open tab, and a closed one with the gap under it: the section grows
   /// with each project, so the open one always has room for its links
-  static const double _openTab = 355;
+  static const double _openTab = 400;
   static const double _closedTab = 69 + 10;
 
   const ProjectsSection({super.key});

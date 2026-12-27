@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- New project: api-gateway, with a live preview of its gateway map
+- New projects: api-gateway, with a live preview of its gateway map, and Bonsai, with one of its main window
 - Projects section on desktop: its height grows with the number of projects, and the previews fill it
 - Flutter 3.50.1 (fvm)
 
