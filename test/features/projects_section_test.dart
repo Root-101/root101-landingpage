@@ -27,7 +27,7 @@ void main() {
   setUpAll(_loadFonts);
 
   // an overflow (a tab too short for its links) fails the test on its own
-  for (final width in [1440.0, 1200.0, 390.0]) {
+  for (final width in [1440.0, 1200.0, 1024.0, 390.0]) {
     for (final locale in appSupportedLocales) {
       testWidgets('Every project fits at $width in $locale', (tester) async {
         tester.view
