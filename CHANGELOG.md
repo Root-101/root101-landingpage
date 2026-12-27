@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Flutter 3.50.1 (fvm)
+
 ## 2.1.1 - 2026-10-30
 
 - nginx serves every file with no-cache (revalidated with its ETag): a reload brings the new deploy, no need to clear the browser cache
