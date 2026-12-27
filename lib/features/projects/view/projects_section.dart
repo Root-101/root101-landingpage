@@ -64,7 +64,7 @@ class ProjectsSection extends StatelessWidget {
               SizedBox(
                 height: _openTab + (total - 1) * _closedTab,
                 child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   spacing: 24,
                   children: [
                     SizedBox(
@@ -320,6 +320,9 @@ class _Details extends StatelessWidget {
 /// The window on the right: the open project's logo and title in its bar,
 /// its screen below, coming in on every change
 class _ProjectWindow extends StatelessWidget {
+  /// The screen on desktop: the same for every project, whatever the list takes
+  static const double _screenHeight = 600;
+
   final ProjectModel project;
   final int index;
 
@@ -392,7 +395,8 @@ class _ProjectWindow extends StatelessWidget {
                 );
               },
             )
-          : Expanded(
+          : SizedBox(
+              height: _screenHeight,
               child: ClipRect(
                 child: Entrance(
                   key: ValueKey(index),
